@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.mmbox.xbrowser.BrowserFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.mmbox.widget.BrowserMainContainer
+        android:id="@+id/main_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    <FrameLayout
+        android:id="@+id/top_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/search_box"/>
+        <include layout="@layout/find_in_page_box"/>
+    </FrameLayout>
+    <include layout="@layout/progress_bar"/>
+    <FrameLayout
+        android:layout_gravity="bottom"
+        android:id="@+id/bottom_content"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_toolbar_height">
+        <include layout="@layout/toolbar"/>
+        <include layout="@layout/toolbar_mark"/>
+    </FrameLayout>
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/back_indicator"
+        android:background="@drawable/swipe_back_bg"
+        android:padding="5dp"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="64dp"
+        android:src="@drawable/ic_indicator_back"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/forward_indicator"
+        android:background="@drawable/swipe_forward_bg"
+        android:padding="5dp"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="64dp"
+        android:src="@drawable/ic_indicator_forward"/>
+    <ImageView
+        android:layout_gravity="bottom|right"
+        android:id="@+id/float_button"
+        android:background="@drawable/float_button_bg"
+        android:padding="10dp"
+        android:visibility="invisible"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginRight="15dp"
+        android:layout_marginBottom="50dp"
+        android:src="@drawable/float_btn_img"/>
+    <include layout="@layout/fullscreen_float_control_box"/>
+</com.mmbox.xbrowser.BrowserFrameLayout>

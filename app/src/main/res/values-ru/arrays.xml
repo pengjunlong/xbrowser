@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="settings_default_search_choices">
+        <item>@string/search_name_google</item>
+        <item>StartPage</item>
+        <item>@string/search_name_duckduckgo</item>
+        <item>@string/search_name_bing</item>
+        <item>Mail.ru</item>
+        <item>searX</item>
+        <item>@string/search_name_yandex</item>
+    </array>
+    <array name="settings_default_search_values">
+        <item>https://www.google.com/search?q=%keywords%</item>
+        <item>https://www.startpage.com/do/dsearch?query=%keywords%</item>
+        <item>https://duckduckgo.com/?q=%keywords%</item>
+        <item>https://www.bing.com/search?q=%keywords%</item>
+        <item>https://go.mail.ru/msearch?q=%keywords%</item>
+        <item>https://searx.neocities.org/#q=%keywords%</item>
+        <item>https://www.yandex.ru/search/touch/?text=%keywords%</item>
+    </array>
+</resources>

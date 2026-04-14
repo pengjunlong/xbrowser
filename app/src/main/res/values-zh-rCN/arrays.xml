@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="settings_default_search_choices">
+        <item>@string/search_name_baidu</item>
+        <item>@string/search_name_shenma</item>
+        <item>@string/search_name_sogou</item>
+        <item>@string/search_name_bing</item>
+        <item>@string/search_name_toutiao</item>
+    </array>
+    <array name="settings_default_search_values">
+        <item>https://m.baidu.com/s?from=1013843g&amp;word=%keywords%</item>
+        <item>https://yz.m.sm.cn/s?from=wm326341&amp;q=%keywords%</item>
+        <item>https://wap.sogou.com/web/sl?keyword=%keywords%&amp;bid=sogou-mobb-8cde262fa88618f0</item>
+        <item>https://www.bing.com/search?q=%keywords%</item>
+        <item>https://so.toutiao.com/search?keyword=%keywords%&amp;pd=synthesis&amp;traffic_source=BM1130&amp;original_source=1&amp;source=client</item>
+    </array>
+</resources>

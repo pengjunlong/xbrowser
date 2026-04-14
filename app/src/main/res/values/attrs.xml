@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="centered" format="boolean">
+    </attr>
+    <attr name="gapWidth" format="dimension">
+    </attr>
+    <attr name="lineWidth" format="dimension">
+    </attr>
+    <attr name="menu_item_cmd" format="reference">
+    </attr>
+    <attr name="menu_item_icon" format="integer">
+    </attr>
+    <attr name="menu_item_title" format="string">
+    </attr>
+    <attr name="selectedColor" format="color">
+    </attr>
+    <attr name="strokeWidth" format="dimension">
+    </attr>
+    <attr name="title_margin_right" format="dimension">
+    </attr>
+    <attr name="unselectedColor" format="color">
+    </attr>
+    <attr name="vpiCirclePageIndicatorStyle" format="reference">
+    </attr>
+    <attr name="vpiIconPageIndicatorStyle" format="reference">
+    </attr>
+    <attr name="vpiLinePageIndicatorStyle" format="reference">
+    </attr>
+    <attr name="vpiTabPageIndicatorStyle" format="reference">
+    </attr>
+    <attr name="vpiTitlePageIndicatorStyle" format="reference">
+    </attr>
+    <attr name="vpiUnderlinePageIndicatorStyle" format="reference">
+    </attr>
+</resources>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Custom Search Engine</title>
+
+      
+      <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui">
+
+      
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black">
+      
+
+      <link href="css/ratchet.css" rel="stylesheet">
+      <link href="css/ratchet-theme-ios.min.css" rel="stylesheet">
+      <link href="mbrowser.css" rel="stylesheet">
+
+      
+      <script src="js/ratchet.js"></script>
+      <script src="mbrowser.js"></script>
+
+  </head>
+
+  <script>var g_items,g_action,g_current_item;function newItem(){g_action="add",document.getElementById("title").value="",document.getElementById("url").value="",update_form_text(),open_dialog("#custom-search-engine")}function removeItem(e){var t=mbrowser.getStringResource("del_select_item_confrim");confirm(t)&&((t=document.querySelector("#"+e))&&t.parentNode.removeChild(t),mbrowser.removeCustomSearch(e))}function getItemById(e){for(i=0;i<g_items.length;i++){var t=g_items[i];if(t.id==e)return t}return null}function editItem(e){g_action="edit",update_form_text(),g_current_item=getItemById(e),open_dialog("#custom-search-engine"),document.querySelector("#title").value=g_current_item.title,document.querySelector("#url").value=g_current_item.url}function update_form_text(){var e=document.querySelector("#form-title"),t=document.querySelector("#form-btn");"edit"==g_action?(e.innerHTML=mbrowser.getStringResource("web_str_edit_custom_search"),t.innerHTML=mbrowser.getStringResource("web_str_btn_ok")):(e.innerHTML=mbrowser.getStringResource("web_str_add_custom_search"),t.innerHTML=mbrowser.getStringResource("web_str_btn_text_add"))}function loadCustomSearch(){var e=document.querySelector("#main-content"),t=(e.innerHTML="",g_items=JSON.parse(mbrowser.getCustomSearches()),document.createElement("ul"));for(t.setAttribute("class","table-view my-list"),e.appendChild(t),i=0;i<g_items.length;i++){var r=document.createElement("li"),n=g_items[i].id;r.setAttribute("class","table-view-cell my-cell"),r.setAttribute("style","padding: 11px 15px 11px 15px;"),r.setAttribute("id",n),n=g_items[i].title+"\n<p>"+g_items[i].url+"</p>\n<div style= 'margin-top: 10px;'><button onclick=\"editItem('"+n+"')\" class='btn btn-positive pull-right' style='margin-left: 10px;'>"+mbrowser.getStringResource("web_str_btn_edit")+"</button><button onclick=\"removeItem('"+n+"')\" class='btn btn-positive pull-right' >"+mbrowser.getStringResource("web_str_btn_delete")+"</button><div>",r.innerHTML=n,t.appendChild(r)}}function updateOrNewSearch(){var e,t,r=document.getElementById("title").value;r?!(t=(t=document.getElementById("url").value)&&t.replace(/%25/g,"%"))||t.indexOf("%keywords%")<0?mbrowser.showToast("Missing query keyword variable '%keywords%'"):((e=document.getElementById("custom-search-engine"))&&(console.log("do close mode dialog"),e.classList.remove("active")),"add"==g_action?((e=new Object).title=r,e.url=t,e.id=mbrowser.dataToItemId(t),g_items.push(e)):"edit"==g_action&&(g_current_item.title=r,g_current_item.url=t,g_current_item.id=mbrowser.dataToItemId(t)),mbrowser.addCustomSearches(JSON.stringify(g_items)),loadCustomSearch()):mbrowser.showToast("Please input title")}</script>
+
+  <body>
+
+
+    <header class="bar bar-nav">
+
+        <h1 id="element" class="title"><script>_str("web_str_add_custom_search")</script></h1>
+        <a href="javascript:newItem()" class="btn pull-right"><script>_str("web_str_btn_new")</script></a>
+    </header>
+
+    
+    <div class="content" id="main-content">
+     <script>loadCustomSearch()</script>
+    </div>
+
+
+    <div id="custom-search-engine" class="modal">
+        <header class="bar bar-nav">
+            <a id="close-btn" class="icon icon-close pull-right" href="#custom-search-engine"></a>
+            <h1 id="form-title" class="title"><script>_str("web_str_add_custom_search")</script></h1>
+        </header>
+
+        <div class="content">
+            <div class="edit-form">
+
+                <input id="title" type="text" placeholder="Title">
+
+                <textarea id="url" rows="5" placeholder="https://www.google.com/search?q=%keywords%"></textarea>
+                <p>
+                    <script>_str("web_str_how_to_custom_search")</script>
+                </p>
+                <br>
+
+                <button id="form-btn" onclick="updateOrNewSearch()" class="btn btn-positive btn-block"><script>_str("web_str_btn_text_add")</script></button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+  </body>
+
+
+
+</html>

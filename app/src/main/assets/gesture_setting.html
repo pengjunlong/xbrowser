@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Gesture Settings</title>
+
+    
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui">
+
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    
+
+    <link href="css/ratchet.css" rel="stylesheet">
+    <link href="css/ratchet-theme-ios.min.css" rel="stylesheet">
+    <link href="mbrowser.css" rel="stylesheet">
+
+    
+    <script src="js/ratchet.js"></script>
+    <script src="mbrowser.js"></script>
+    <script src="js/gesture_setting.js"></script>
+
+
+</head>
+
+<body>
+
+<header class="bar bar-nav">
+    <h1 class="title"><script>_str("web_str_title_gs_setting")</script></h1>
+</header>
+
+<script>function updateGestureAction(e){var t=document.getElementById(e);t&&(t.innerHTML="("+mbrowser.getGestureActionDesc(e)+")")}function gesture_bind_action_desc(e){document.write("("+mbrowser.getGestureActionDesc(e)+")")}function update_bf_gesture_name(){var e=document.getElementById("bf-gesture-style");e&&(e.innerHTML="("+mbrowser.getBfGestureName()+")")}</script>
+
+<div class="content">
+
+    <div class="card">
+        <ul class="table-view">
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('long_press_back_btn');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_long_press_back")</script>
+                    </div>
+                    <p id="long_press_back_btn"><script>gesture_bind_action_desc("long_press_back_btn")</script></p>
+                </a>
+            </li>
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('long_press_forward_btn');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_long_press_forward")</script>
+                    </div>
+                    <p id="long_press_forward_btn"><script>gesture_bind_action_desc("long_press_forward_btn")</script></p>
+                </a>
+            </li>
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('long_press_home');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_long_press_home")</script>
+                    </div>
+                    <p id="long_press_home"><script>gesture_bind_action_desc("long_press_home")</script></p>
+                </a>
+            </li>
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('long_press_multi_tab');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_long_press_tabs")</script>
+                    </div>
+                    <p id="long_press_multi_tab"><script>gesture_bind_action_desc("long_press_multi_tab")</script></p>
+
+                </a>
+            </li>
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('long_press_menu');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_long_press_menu")</script>
+                    </div>
+                    <p id="long_press_menu"><script>gesture_bind_action_desc("long_press_menu")</script></p>
+                </a>
+            </li>
+
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.changeGestureAction('double_click_blank');">
+                    <div class="media-body">
+                        <script>_str("web_str_gs_double_click_blank")</script>
+                    </div>
+                    <p id="double_click_blank"><script>gesture_bind_action_desc("double_click_blank")</script></p>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="card">
+        <ul class="table-view">
+            <li class="table-view-cell">
+                <script>_str("web_str_quick_touch_gesture")</script>
+                <div id="support-quick-gesture" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+                <p><script>_str("web_str_quick_touch_gesture_desc")</script></p>
+            </li>
+
+        </ul>
+    </div>
+
+    <div class="card">
+        <ul class="table-view">
+            <li class="table-view-cell">
+
+                <a href="javascript:mbrowser.changeBackForwardGesutre();">
+                    <div class="media-body">
+                        <script>_str("web_str_bf_gesture_set")</script>
+                    </div>
+                    <p id="bf-gesture-style">(<script>document.write(mbrowser.getBfGestureName())</script>)</p>
+                </a>
+
+            </li>
+            <li class="table-view-cell">
+                <script>_str("web_str_setting_support_switch_tab_gesture")</script>
+                <div id="support-switch-tab-gesture" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+            </li>
+            <li class="table-view-cell">
+                <script>_str("web_str_setting_disable_pull_to_refresh_gesture")</script>
+                <div id="disable-pull-to-refresh-gesture" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="card">
+        <ul class="table-view">
+            <li class="table-view-cell">
+                <script>_str("web_str_setting_support_touch_page_down")</script>
+                <div id="support-touch-page-down" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+                <p> <script>_str("web_str_setting_support_touch_page_down_desc")</script></p>
+            </li>
+            <li class="table-view-cell">
+                <script>_str("web_str_setting_support_volume_page_down")</script>
+                <div id="support-volume-page-down" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+                <p> <script>_str("web_str_setting_support_volume_page_down_desc")</script></p>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+
+
+</body>
+</html>

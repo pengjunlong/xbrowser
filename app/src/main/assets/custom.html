@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Customization</title>
+
+    
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui">
+
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    
+
+    <link href="css/ratchet.css" rel="stylesheet">
+    <link href="css/ratchet-theme-ios.min.css" rel="stylesheet">
+    <link href="mbrowser.css" rel="stylesheet">
+
+    
+    <script src="js/ratchet.js"></script>
+    <script src="mbrowser.js"></script>
+
+</head>
+
+<script>function showStatusBarOption(){19<=mbrowser.getSdkLevel()&&(document.write('<li class="table-view-cell media">'),document.write('<a  href="javascript:mbrowser.changeStatusBarStyle();">'),document.write('<div class="media-body">'),_str("web_str_immersion_seting"),document.write("</div>"),document.write("</a>"),document.write("</li>"))}function native_call_update_btn(e){var t=0==e?document.querySelector("#set-home-bg"):document.querySelector("#set-home-page");t&&(t.innerHTML=getButtonText(e))}function setOrCleanHomeBg(){mbrowser.hasHomeBg()?mbrowser.cleanHomeBg():mbrowser.setHomeBg()}function getButtonText(e){return 0==e?mbrowser.hasHomeBg()?mbrowser.getStringResource("web_str_btn_clean"):mbrowser.getStringResource("web_str_btn_set"):1==e?mbrowser.hasCustomHomePage()?mbrowser.getStringResource("web_str_btn_revert"):mbrowser.getStringResource("web_str_btn_set"):void 0}function setOrCleanHomePage(){mbrowser.hasCustomHomePage()?mbrowser.revertDefaultHomePage():mbrowser.setHomePage()}</script>
+
+<body>
+
+
+<header class="bar bar-nav">
+    <h1 id="element" class="title"><script>_str("web_str_set_home_page")</script></h1>
+</header>
+
+
+<div class="content">
+
+    <div class="card">
+        <ul class="table-view">
+
+            <li class="table-view-cell media">
+                <script>_str("web_str_home_bg")</script> <button id="set-home-bg" onclick="setOrCleanHomeBg()" class="btn btn-positive pull-right"><script>document.write(getButtonText(0))</script></button>
+            </li>
+
+            <li class="table-view-cell">
+                <a href="javascript:mbrowser.openLocalPage('x:hi');" class="navigate-right">
+                    <script>_str("web_str_modify_home_icon")</script>
+                </a>
+            </li>
+
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.adjustHomeIconAlpah();">
+                    <div class="media-body">
+                        <script>_str("web_str_qa_alpha")</script>
+                    </div>
+                </a>
+            </li>
+
+            <li class="table-view-cell">
+                <script>_str("web_str_hide_add_qa_btn")</script>
+                <div id="hide-add-qa-btn" class="toggle">
+                    <div class="toggle-handle"></div>
+                </div>
+            </li>
+
+
+            <li class="table-view-cell media">
+                <script>_str("web_str_change_home_page")</script><button id="set-home-page" onclick="setOrCleanHomePage()" class="btn btn-positive pull-right"><script>document.write(getButtonText(1))</script></button>
+                <p><script>_str("web_str_change_home_page_desc")</script></p>
+            </li>
+
+        </ul>
+    </div>
+    <div class="card">
+        <ul class="table-view">
+
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.selectThemeStyle();">
+                    <div class="media-body">
+                        <script>_str("web_str_theme_style")</script>
+                    </div>
+                </a>
+            </li>
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.openLocalPage('x:theme',false);" class="navigate-right">
+                    <div class="media-body">
+                        <script>_str("menu_theme")</script>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <ul class="table-view">
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.openLocalPage('x:mc');" class="navigate-right">
+                    <div class="media-body">
+                        <script>_str("web_str_menu_conf")</script>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <ul class="table-view">
+
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.changeToolbarStyle();">
+                    <div class="media-body">
+                        <script>_str("web_str_setting_toolbar_sytle")</script>
+                    </div>
+                </a>
+            </li>
+
+            <script>showStatusBarOption()</script>
+            <li class="table-view-cell media">
+                <a href="javascript:mbrowser.changeBrowserLayout();">
+                    <div class="media-body">
+                        <script>_str("web_str_setting_browser_layout_style")</script>
+                    </div>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+
+
+
+</div>
+
+<script type="text/javascript">document.querySelector("#hide-add-qa-btn").addEventListener("toggle",function(e){mbrowser.hideAdQaBtn(e.detail.isActive)}),mbrowser.getBooleanPreference("hide-add-qa-btn")?document.querySelector("#hide-add-qa-btn").classList.add("active"):document.querySelector("#hide-add-qa-btn").classList.remove("active")</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:id="@+id/player_setting_item"
+    android:padding="5dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="@dimen/context_menu_item_tv_font_size"
+        android:textColor="@color/black"
+        android:layout_gravity="center"
+        android:id="@+id/menu_item_title"
+        android:paddingLeft="5dp"
+        android:paddingTop="10dp"
+        android:paddingRight="5dp"
+        android:paddingBottom="10dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:lines="1"
+        android:layout_weight="5"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="@color/black"
+        android:gravity="center"
+        android:id="@+id/check_flag"
+        android:padding="5dp"
+        android:visibility="invisible"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="✔︎"
+        android:lines="1"
+        android:layout_weight="1"/>
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.mmbox.xbrowser.PhoneTooBarContainer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:layout_gravity="bottom"
+    android:orientation="horizontal"
+    android:id="@+id/mark_toolbar_container"
+    android:background="@drawable/default_tool_bar_bg"
+    android:visibility="invisible"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>
